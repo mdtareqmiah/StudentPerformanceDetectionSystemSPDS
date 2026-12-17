@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Project Overview{% endblock %}
+{% block content %}
+    <h1>Project Overview</h1>
+    <p>A concise overview of the information used by the student performance prediction model.</p>
+    <hr>
+    <h2>Student and academic information</h2>
+    <ul>
+        <li>Age, gender, and ethnicity</li>
+        <li>Parental education and support</li>
+        <li>Weekly study time and school absences</li>
+        <li>Tutoring and extracurricular activities</li>
+        <li>Participation in sports, music, and volunteering</li>
+    </ul>
+    <p>
+        The application uses these values to generate a grade-category estimate. The prediction
+        depends on the trained model and the information entered; it should be interpreted as
+        an educational demonstration, not a guarantee of academic performance.
+    </p>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}My Predictions{% endblock %}
+{% block content %}
+    <h1>My Predictions</h1>
+    <p>You have saved {{ total_predictions }} prediction{% if total_predictions != 1 %}s{% endif %}.</p>
+    {% if predictions %}
+        <table border="1">
+            <tr>
+                <th>Username</th>
+                <th>Submitted Information</th>
+                <th>Predicted Grade</th>
+                <th>Created</th>
+            </tr>
+            {% for prediction in predictions %}
+                <tr>
+                    <td>{{ prediction[0] }}</td>
+                    <td>
+                        {% set input_data = prediction[1] | from_json %}
+                        Age: {{ input_data.age }}<br>
+                        Gender: {{ 'Female' if input_data.gender == 0 else 'Male' }}<br>
+                        Ethnicity: {{ {0: 'Caucasian', 1: 'African American', 2: 'Asian', 3: 'Other'}[input_data.ethnicity] }}<br>
+                        Parental Education: {{ {0: 'None', 1: 'High School', 2: 'Some College', 3: "Bachelor's", 4: 'Higher'}[input_data.parental_education] }}<br>
+                        Study Time Weekly: {{ input_data.study_time_weekly }} hours<br>
+                        Absences: {{ input_data.absences }}<br>
+                        Tutoring: {{ 'Yes' if input_data.tutoring == 1 else 'No' }}<br>
+                        Parental Support: {{ {0: 'None', 1: 'Low', 2: 'Moderate', 3: 'High', 4: 'Very High'}[input_data.parental_support] }}<br>
+                        Extracurricular: {{ 'Yes' if input_data.extracurricular == 1 else 'No' }}<br>
+                        Sports: {{ 'Yes' if input_data.sports == 1 else 'No' }}<br>
+                        Music: {{ 'Yes' if input_data.music == 1 else 'No' }}<br>
+                        Volunteering: {{ 'Yes' if input_data.volunteering == 1 else 'No' }}
+                    </td>
+                    <td>{{ prediction[2] }}</td>
+                    <td>{{ prediction[3] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>You have no saved predictions yet. Complete a prediction to see it listed here.</p>
+    {% endif %}
+{% endblock %}

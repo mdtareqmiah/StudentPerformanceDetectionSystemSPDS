@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin - Predictions{% endblock %}
+{% block content %}
+    <h1>All Predictions</h1>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Submitted Information</th>
+            <th>Predicted Grade</th>
+            <th>Created</th>
+        </tr>
+        {% for prediction in predictions %}
+            <tr>
+                <td>{{ prediction[0] }}</td>
+                <td>{{ prediction[1] }}</td>
+                <td>{{ prediction[2] }}</td>
+                <td>{{ prediction[3] }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+    {% if not predictions %}
+        <p>No prediction records are available.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Administrator Sign In{% endblock %}
+{% block content %}
+    <h1>Administrator Sign In</h1>
+    <p>Sign in with an administrator account to manage users and review prediction records.</p>
+    <form method="POST">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+        <button type="submit">Sign in as administrator</button>
+    </form>
+{% endblock %}

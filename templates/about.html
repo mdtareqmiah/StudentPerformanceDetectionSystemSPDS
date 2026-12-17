@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+    <h1>About SPDS</h1>
+    <p>SPDS demonstrates how machine learning can be used to explore student performance data.</p>
+    <hr>
+    <h2>How it works</h2>
+    <p>
+        A registered user enters a set of academic and student profile details. The application
+        passes those values to a pre-trained classification model, displays the predicted grade
+        category, and saves the submitted inputs and result for later review.
+    </p>
+    <h2>Designed for learning</h2>
+    <p>
+        This project is intended for educational and demonstration use. A model prediction is
+        an estimate based on the information supplied; it is not an official assessment and
+        should not be used as the sole basis for academic decisions.
+    </p>
+{% endblock %}
